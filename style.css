@@ -1,7 +1,8 @@
-/* Use faces already installed on the visitor's device. */
-@font-face {font-family:"PingFang SC Regular";src:local("PingFang SC Regular"),local("Arial");font-weight:400}
-@font-face {font-family:"PingFang SC Medium";src:local("PingFang SC Medium"),local("Arial");font-weight:400}
-@font-face {font-family:"PingFang SC Bold";src:local("PingFang SC Bold"),local("Arial");font-weight:400}
+@font-face {font-family:"PingFang SC Regular";src:url("assets/PingFang-Regular.ttf");font-weight:400}
+/* The supplied Medium and Bold files both declare a regular face.
+   Preserve the SVG renderer's additional weight for emphasized labels. */
+@font-face {font-family:"PingFang SC Medium";src:url("assets/PingFang-Medium.ttf");font-weight:400}
+@font-face {font-family:"PingFang SC Bold";src:url("assets/PingFang-Bold.ttf");font-weight:400}
 * {box-sizing:border-box}
 :root {font-family:"PingFang SC Regular",Arial,sans-serif;color:#101114;background:#eff1f4}
 body {margin:0}
