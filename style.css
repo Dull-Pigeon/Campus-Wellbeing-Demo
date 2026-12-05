@@ -1,0 +1,95 @@
+/* Use faces already installed on the visitor's device. */
+@font-face {font-family:"PingFang SC Regular";src:local("PingFang SC Regular"),local("Arial");font-weight:400}
+@font-face {font-family:"PingFang SC Medium";src:local("PingFang SC Medium"),local("Arial");font-weight:400}
+@font-face {font-family:"PingFang SC Bold";src:local("PingFang SC Bold"),local("Arial");font-weight:400}
+* {box-sizing:border-box}
+:root {font-family:"PingFang SC Regular",Arial,sans-serif;color:#101114;background:#eff1f4}
+body {margin:0}
+main {min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:5px}
+#phone {width:min(414px,100%,calc((100vh - 50px)*414/844));width:min(414px,100%,calc((100dvh - 50px)*414/844));aspect-ratio:414/844;position:relative;container-type:inline-size}
+#phone-screen {width:100%;height:100%}
+#phone-screen>svg {display:block;width:100%;height:100%;user-select:none}
+#phone svg>image {pointer-events:none}
+.hit {fill:transparent;cursor:pointer;outline:none}
+.hit:focus-visible {stroke:#0759b4;stroke-width:1.5;stroke-dasharray:4 3}
+.demo-tools {display:flex;align-items:center;justify-content:center;gap:12px;color:#575e68;font:12px/1.25 Arial,sans-serif}
+button,input,select,textarea {font:inherit}
+button {cursor:pointer}
+.demo-tools button {background:none;border:0;padding:7px 0;color:#305577;text-decoration:underline;text-underline-offset:3px}
+.field {width:100%;height:100%;border:0;color:#09090b;background:transparent;font:15px "PingFang SC Regular",Arial,sans-serif;padding:0 17px;border-radius:24px}
+.field:focus-visible {outline:1.5px solid #007aff;outline-offset:-2px}
+.sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* Match the screen clip rect after the transforms in the original SVG viewBox. */
+#app-overlay {
+  position:absolute;inset:2.31% 5% 2.31% 5.15%;
+  border-radius:15% / 6.71%;
+  display:grid;place-items:center;
+  overflow:hidden;background:#1b243848;
+}
+#app-overlay[hidden] {display:none}
+#sheet {
+  --unit:1px;
+  --sheet-max:82dvh;
+  padding:0;margin:auto;
+  width:min(338px,calc(100vw - 40px));max-height:var(--sheet-max);
+  border:calc(var(--unit) * 1) solid #d8dce3;
+  border-radius:calc(var(--unit) * 28);
+  background:#fff;color:#09090b;
+  overflow:hidden;box-shadow:0 calc(var(--unit) * 10) calc(var(--unit) * 30) #15223e36;
+}
+#app-overlay #sheet {
+  --unit:calc(100cqw / 414);
+  --sheet-max:calc(var(--unit) * 700);
+  position:relative;inset:auto;
+  width:calc(100% - var(--unit) * 48);
+}
+#sheet::backdrop {background:#1b243848}
+#sheet-form {display:flex;flex-direction:column;max-height:calc(var(--sheet-max) - 2px);min-width:0}
+#sheet h2 {
+  font:700 calc(var(--unit) * 21)/1.25 "PingFang SC Bold",Arial,sans-serif;
+  overflow-wrap:anywhere;outline:none;margin:0;
+  padding:calc(var(--unit) * 19) calc(var(--unit) * 19) calc(var(--unit) * 9);
+}
+#sheet-body {
+  min-block-size:0;overflow:auto;overscroll-behavior:contain;
+  padding:0 calc(var(--unit) * 19) calc(var(--unit) * 4);
+  font-size:calc(var(--unit) * 15);line-height:1.45;overflow-wrap:anywhere;
+}
+#sheet-body:focus-visible {outline:1px solid #0759b4;outline-offset:-2px}
+#sheet-body p {margin:0 0 calc(var(--unit) * 8);white-space:pre-wrap}
+#sheet-body label {display:block;font-family:"PingFang SC Medium",Arial,sans-serif}
+#sheet-body label+label {margin-top:calc(var(--unit) * 10)}
+#sheet-body input:not([type=radio]),#sheet-body textarea {
+  display:block;width:100%;min-width:0;margin:calc(var(--unit) * 4) 0 0;
+  padding:calc(var(--unit) * 10) calc(var(--unit) * 13);
+  border-radius:calc(var(--unit) * 18);border:calc(var(--unit) * 1) solid #d8dce3;
+  color:#09090b;background:#f3f4f6;
+}
+#sheet-body textarea {resize:none;min-height:calc(var(--unit) * 96)}
+#sheet-body fieldset {padding:0;border:0;margin:0;min-inline-size:0}
+#sheet-body legend {padding:0;margin-bottom:calc(var(--unit) * 5)}
+#sheet-body .option {
+  display:flex;align-items:center;gap:calc(var(--unit) * 10);
+  padding:calc(var(--unit) * 9) calc(var(--unit) * 11);margin:0;
+  background:#f5f5f7;border-bottom:1px solid #fff;cursor:pointer;
+}
+.option:first-of-type {border-radius:calc(var(--unit) * 14) calc(var(--unit) * 14) 0 0}
+.option:last-of-type {border-radius:0 0 calc(var(--unit) * 14) calc(var(--unit) * 14)}
+.option input {flex:none;inline-size:calc(var(--unit) * 16);block-size:calc(var(--unit) * 16);margin:0;accent-color:#007aff}
+.option span {min-width:0;overflow-wrap:anywhere}
+#sheet-body .form-error {color:#a23740;margin:calc(var(--unit) * 8) 0 0}
+#sheet-actions {
+  display:flex;flex-direction:column;gap:calc(var(--unit) * 7);
+  padding:calc(var(--unit) * 10) calc(var(--unit) * 19) calc(var(--unit) * 18);
+}
+#sheet-actions button {
+  padding:calc(var(--unit) * 10) calc(var(--unit) * 12);
+  min-height:calc(var(--unit) * 43);
+  border:0;border-radius:calc(var(--unit) * 24);background:#f0f1f4;color:#075cb0;
+  font:600 calc(var(--unit) * 15)/1.3 "PingFang SC Medium",Arial,sans-serif;
+  overflow-wrap:anywhere;
+}
+#sheet-actions button.primary {background:linear-gradient(#1686ff,#0064d9);color:white}
+button:focus-visible,#sheet input:focus-visible,#sheet textarea:focus-visible {outline:1.5px solid #0759b4;outline-offset:2px}
+@media (max-height:470px) and (min-width:600px) {main {flex-direction:row;gap:18px}#phone {width:calc((100dvh - 10px)*414/844)}.demo-tools {flex-direction:column}}
+
