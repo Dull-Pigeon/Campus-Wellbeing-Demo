@@ -155,10 +155,10 @@ function render(focus=true){
     ()=>dialog("Counsellor account",["Alex • Illustrative counsellor persona","Classroom role switch. The counsellor view shows only the information sent with a request."],[],[{name:"Return to student view",run:switchRole},{name:"Done"}])]);
   // Keep hit targets and embedded form controls on top of the screen artwork.
   layer.append(hits);
-  // Match the synthetic bold in the group's reference PNG export.
+  // Reinforce bold labels without making the small text too heavy.
   for(const text of layer.querySelectorAll('text[font-weight="700"],text[font-weight="600"]')){
     text.setAttribute("stroke",text.getAttribute("fill"));
-    text.setAttribute("stroke-width",text.getAttribute("font-weight")==="700"?"0.052em":"0.025em");
+    text.setAttribute("stroke-width",text.getAttribute("font-weight")==="700"?"0.035em":"0.017em");
     text.setAttribute("stroke-linejoin","round");
     text.setAttribute("paint-order","stroke");
   }
